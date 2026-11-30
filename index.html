@@ -192,7 +192,7 @@
       }
       table.sheet-table thead th { height: 22.4pt; font-size: 11.5pt; font-weight: 700; }
       table.sheet-table thead th.th-small { font-size: 9.5pt; }
-      table.sheet-table thead th.th-clean { font-size: 8.6pt; }
+      table.sheet-table thead th.th-clean { font-size: 7.8pt; }
       table.sheet-table tbody td { height: 20pt; font-size: 10.5pt; }
       table.sheet-table tfoot td { height: 20pt; font-size: 10.5pt; }
       table.sheet-table tfoot td.total-label { font-weight: 700; }
@@ -398,15 +398,15 @@
         </div>
         <table class="sheet-table" id="sheetTable">
           <colgroup>
-            <col style="width:5.5394%" />
-            <col style="width:6.2682%" />
-            <col style="width:14.7230%" />
-            <col style="width:14.7230%" />
-            <col style="width:14.7230%" />
-            <col style="width:14.7230%" />
-            <col style="width:6.2682%" />
-            <col style="width:6.2682%" />
-            <col style="width:16.7638%" />
+            <col style="width:5.89%" />
+            <col style="width:7.38%" />
+            <col style="width:16.00%" />
+            <col style="width:15.84%" />
+            <col style="width:11.74%" />
+            <col style="width:11.64%" />
+            <col style="width:6.83%" />
+            <col style="width:6.82%" />
+            <col style="width:17.86%" />
           </colgroup>
           <thead>
             <tr>
@@ -858,7 +858,7 @@
 
         /* 表をキャンバスに描いてPDFファイル化し、保存先アプリを選べる共有を開く */
         var PDF_W = 595.28, PDF_H = 841.89;
-        var COLR = [38, 43, 101, 101, 101, 101, 43, 43, 115];
+        var COLR = [59, 74, 160, 159, 117, 116, 68, 68, 179];
         var HEAD_LABELS = ['日付', '曜日', '昼', '夜', 'クリーニング昼', 'クリーニング夜', '残', '早', '最寄り駅'];
 
         function cellLines(ctx, text, maxW) {
@@ -935,7 +935,7 @@
           /* 表の罫線 */
           var tableW = right - left;
           var colX = [left], acc = 0;
-          for (var ci = 0; ci < 9; ci++) { acc += COLR[ci]; colX.push(left + tableW * acc / 686); }
+          for (var ci = 0; ci < 9; ci++) { acc += COLR[ci]; colX.push(left + tableW * acc / 1000); }
           var top = 124.7, headH = 22.4, rowH = 20;
           var bottom = top + headH + rowH * (n + 1);
           ctx.lineWidth = X(0.7);
@@ -953,7 +953,7 @@
           ctx.textBaseline = 'middle';
           ctx.textAlign = 'center';
           for (var h = 0; h < 9; h++) {
-            var hpt = (h === 4 || h === 5) ? 8.6 : (h < 2 ? 9.5 : 11.5);
+            var hpt = (h === 4 || h === 5) ? 7.8 : (h < 2 ? 9.5 : 11.5);
             ctx.font = 'bold ' + X(hpt) + 'px sans-serif';
             ctx.fillText(HEAD_LABELS[h], X((colX[h] + colX[h + 1]) / 2), X(top + headH / 2));
           }
